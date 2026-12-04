@@ -16,7 +16,7 @@ assets/camera/        photo of your camera ("meet my son.")
 assets/photos/<category>/   camera roll photos
 assets/collectibles/  shelf photos
 assets/cafes/         café photos for the passport visas
-assets/fonts/         Bootzy goes here
+assets/fonts/         the display font (ER Univers)
 assets/resume.pdf     placeholder pdf: replace it
 ```
 
@@ -101,14 +101,12 @@ Each city in `passport.cities` is one page in the booklet:
 Every second stamp on a page (2nd, 5th, …) is rectangular; the rest are round. The café and
 city counts at the top fill in automatically.
 
-## Add Bootzy TM
+## Display font
 
-1. Put the web font in `assets/fonts/bootzy.woff2`.
-2. In `css/styles.css`, uncomment the single `@font-face` line at the very top.
-
-That's it: every display/caption spot (and the photobooth + receipt PNGs) already asks for
-`'Bootzy TM'` first and falls back to Archivo 800 with the roughen filter. If Bootzy already
-looks inked enough, you can drop the roughen by removing `filter:url(#rough)` from `.bz`.
+Headings, captions, stamps and the top bar use **ER Univers** (`assets/fonts/er-univers-bold.woff2`),
+a web build of "ER Univers KOI-8 Bold". The original file maps Cyrillic letters onto accented
+Latin slots (é showed up as И), so the web build keeps plain ASCII and adds a proper é.
+To swap fonts, change the `@font-face` line and `--display` at the top of `css/styles.css`.
 
 ## Colours
 

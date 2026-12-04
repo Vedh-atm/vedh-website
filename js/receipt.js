@@ -50,7 +50,7 @@
   const stripPh = (s) => String(s);
 
   async function drawReceipt() {
-    await fontsReady(['800 40px "Bootzy TM"', '800 40px Archivo', '400 22px "DM Mono"', '500 22px "DM Mono"']);
+    await fontsReady(['700 40px "ER Univers"', '800 40px Archivo', '400 22px "DM Mono"', '500 22px "DM Mono"']);
     const S = 2;                       // 2x for crisp output
     const W = 400, padX = 30, LH = 23;
     const added = addedTitles();
@@ -101,7 +101,7 @@
       g.fillStyle = l.opt.color || '#23241F';
       g.textBaseline = 'middle';
       if (l.type === 'title') {
-        g.font = '800 30px "Bootzy TM", Archivo, sans-serif'; g.textAlign = 'center'; g.fillText(l.a, mid, y + h / 2);
+        g.font = '700 32px "ER Univers", Archivo, sans-serif'; g.textAlign = 'center'; g.fillText(l.a, mid, y + h / 2);
       } else if (l.type === 'center') {
         g.font = mono(l.opt.size); g.textAlign = 'center'; g.fillText(l.a, mid, y + h / 2);
       } else if (l.type === 'rule') {

@@ -157,8 +157,8 @@
       <div class="edu-card">
         <p class="mono label">EDUCATION</p>
         <div id="eduList"></div>
-        <p class="mono label">HONORS</p>
-        <div class="honors" data-c="about.honors"></div>
+        <p class="mono label" data-c="about.highlightsLabel"></p>
+        <ul class="highlights" id="highlights"></ul>
       </div>
       <a id="resume" class="resume-btn" data-href="person.resume" download>download my resume <span class="bz">↓ pdf</span></a>
       <p class="mono tiny muted resume-note" id="resumeNote" hidden></p>
@@ -196,12 +196,12 @@
         <div class="pp-meta mono"><span>VEDH AIR · CAFÉ HOPPING PASSPORT</span><span>NO. 172</span></div>
         <div class="pp-id">
           <div class="pp-idphoto" id="ppIdPhoto"></div>
-          <div class="pp-idtext mono">
-            <span class="muted">name</span> <span data-c="person.name"></span><br>
-            <span class="muted">home base</span> berkeley, ca<br>
-            <span class="muted">usual</span> <span data-c="passport.usual"></span><br>
-            <span class="muted">status</span> always curious
-          </div>
+          <dl class="pp-fields">
+            <div><dt>name</dt><dd data-c="person.name"></dd></div>
+            <div><dt>home base</dt><dd>berkeley, ca</dd></div>
+            <div><dt>usual</dt><dd data-c="passport.usual"></dd></div>
+            <div><dt>status</dt><dd>always curious</dd></div>
+          </dl>
         </div>
         <div id="visa" aria-live="polite"></div>
         <div class="pp-log">

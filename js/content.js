@@ -116,7 +116,13 @@ window.CONTENT = {
       { school: 'University of California, Berkeley', detail: 'applied mathematics · 2026–2030' },
       { school: 'Leland High School', detail: 'graduated 2026' }
     ],
-    honors: 'AMC 12 honor roll (top 1%, school first place) · AIME qualifier · AP Scholar with Honors · 3× Best Presiding Officer, 5th at Stanford Invitational (debate)'
+    // the list under EDUCATION (title in bold, detail in small type)
+    highlightsLabel: 'LEADERSHIP',
+    highlights: [
+      { title: 'debate captain', detail: '40+ members · 60+ rounds' },
+      { title: '4K Dance treasurer', detail: '70-member k-pop team · $3K budget · 26 shows' },
+      { title: 'TA · pre-calc + AP English Language', detail: '30+ students' }
+    ]
   },
 
   /* ---------- stop 03 · wrapped (your year in drinks) ----------
@@ -178,10 +184,10 @@ window.CONTENT = {
     { name: 'smiski',      note: 'so cute, my fav is the sing-along smiski from the sunday series', photo: 'smiski.png', bg: '#EAF2F6', h: 112, ratio: 0.514 },
     { name: 'hirono',      note: 'such a vibe, i only have the candle holder from the shelter series but want more', photo: 'hirono.png', bg: '#DCEAF2', h: 124, ratio: 0.448 },
     { name: 'pokémon',     note: "i've loved pokémon since i was a kid, and i love arcanine", photo: 'pokemon.png', bg: '#F4E2A8', h: 96, ratio: 1.061 },
-    { name: 'matcha tin',  note: 'nami matcha 100g tin of yame matcha', photo: 'matcha-tin.png', bg: '#C5DCE8', h: 78, ratio: 1.132 },
+    { name: 'matcha tin',  note: 'i love making matcha at home and this is one of my favs', photo: 'matcha-tin.png', bg: '#C5DCE8', h: 78, ratio: 1.132 },
     { name: 'hot cheetos', note: 'my favorite snack', photo: 'hot-cheetos.png', bg: '#F4E2A8', h: 116, ratio: 0.807 },
     { name: 'rubber duck', note: 'i really like ducks, just so cute', photo: 'rubber-duck.png', bg: '#F4E2A8', h: 76, ratio: 0.914 },
-    { name: 'film cam',    note: 'a canon sx610 hs and a canon elph 190 hs from my grandpa', photo: 'film-cam.png', bg: '#E5DFF0', h: 58, ratio: 1.373 }
+    { name: 'digital camera', note: 'i own two digital cameras, my canon sx610 hs and a canon elph 190 from my grandpa', photo: 'film-cam.png', bg: '#E5DFF0', h: 58, ratio: 1.373 }
   ],
 
   /* ---------- stop 05 · the blind box ----------

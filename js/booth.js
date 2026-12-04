@@ -227,7 +227,7 @@
   }
 
   async function buildStrip() {
-    await fontsReady(['800 44px "Bootzy TM"', '800 44px Archivo', '400 22px "DM Mono"']);
+    await fontsReady(['700 44px "ER Univers"', '800 44px Archivo', '400 22px "DM Mono"']);
     const M = 30, GAP = 18, FOOT = 130;
     const W = PW + M * 2, H = M + SHOTS * PH + (SHOTS - 1) * GAP + FOOT;
     const c = document.createElement('canvas'); c.width = W; c.height = H;
@@ -240,7 +240,7 @@
     });
     const fy = M + SHOTS * PH + (SHOTS - 1) * GAP;
     g.fillStyle = frame.ink; g.textAlign = 'center'; g.textBaseline = 'alphabetic';
-    g.font = '800 44px "Bootzy TM", Archivo, sans-serif';
+    g.font = '700 46px "ER Univers", Archivo, sans-serif';
     g.fillText(B.stamp, W / 2, fy + 64);
     g.font = '400 22px "DM Mono", monospace';
     g.fillText(stamp(takenAt || new Date()), W / 2, fy + 102);

@@ -144,6 +144,8 @@ ${d.pearls ? '<g fill="#3B2A20"><circle cx="11" cy="41.5" r="2.4"/><circle cx="1
     const A = C.about;
     $('#aboutPhoto').innerHTML = imgOrPh(A.photo, A.photoAlt, '[photo of me]');
     $('#chips').innerHTML = A.interests.map((t) => `<li>${fmt(t)}</li>`).join('');
+    $('#highlights').innerHTML = (A.highlights || []).map((h) =>
+      `<li><div><b>${fmt(h.title)}</b>${h.detail ? `<span>${fmt(h.detail)}</span>` : ''}</div></li>`).join('');
     $('#eduList').innerHTML = A.education.map((e, i) =>
       `<div class="edu-school${i ? ' sub' : ''}">${fmt(e.school)}</div><div class="edu-detail">${fmt(e.detail)}</div><div class="edu-rule"></div>`
     ).join('');
@@ -213,31 +215,48 @@ ${d.pearls ? '<g fill="#3B2A20"><circle cx="11" cy="41.5" r="2.4"/><circle cx="1
     const pearls = (n) => { n = Math.max(0, Math.round(+n || 0)); return n > 5 ? '●●●●●✦' : '●'.repeat(n) + '○'.repeat(5 - n); };
     const plain = (s) => esc(String(s).toUpperCase());
 
+    // five stamp shapes, picked per café so every page gets a mix
+    const SHAPES = ['round', 'rect', 'octagon', 'oval', 'postage'];
+    const fitAttr = (text, max, fs, ls, ratio) => (String(text).length * (fs * (ratio || 0.6) + ls) > max ? ` textLength="${max}" lengthAdjust="spacingAndGlyphs"` : '');
+    const cup = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})" fill="none" stroke="currentColor" stroke-linejoin="round"><path d="M0 8 h24 l-3 24 h-18 z M22 11 h5 a5 5 0 0 1 0 10 h-6" stroke-width="2.2"/><path d="M6 2 q2 -5 0 -9 M13 2 q2 -5 0 -9" stroke-width="1.6"/></g>`;
+
     function stampSVG(x, k) {
       const id = 'st' + k;
       const name = String(x.name);
-      const fit = name.length > 14 ? ' textLength="132" lengthAdjust="spacingAndGlyphs"' : '';
-      if (x.xi % 3 === 1) { // rectangular
-        return `<svg viewBox="0 0 170 130" aria-hidden="true" focusable="false" style="color:${INK[k % 4]}">
-<g filter="url(#rough)"><rect x="8" y="14" width="154" height="102" rx="16" fill="none" stroke="currentColor" stroke-width="3"/>
+      const shape = SHAPES[(x.xi + x.ci) % SHAPES.length];
+      const open = `<svg viewBox="0 0 170 130" aria-hidden="true" focusable="false" style="color:${INK[k % 4]}">`;
+      const mono = (y, t, size, ls) => `<text x="85" y="${y}" text-anchor="middle" font-family="DM Mono, monospace" font-size="${size || 9}" font-weight="500" letter-spacing="${ls || 2}" fill="currentColor"${fitAttr(t, 128, size || 9, ls || 2)}>${t}</text>`;
+      const big = (y, t, size, fill) => `<text x="85" y="${y}" text-anchor="middle" font-family="ER Univers, Archivo, sans-serif" font-weight="700" font-size="${size}" fill="${fill || 'currentColor'}"${fitAttr(t, 124, size, 0, 0.58)}>${esc(t)}</text>`;
+
+      if (shape === 'rect') {
+        return `${open}<g filter="url(#rough)"><rect x="8" y="14" width="154" height="102" rx="16" fill="none" stroke="currentColor" stroke-width="3"/>
 <rect x="16" y="22" width="138" height="86" rx="10" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 3"/></g>
-<text x="85" y="48" text-anchor="middle" font-family="Archivo, sans-serif" font-weight="800" font-size="16" fill="currentColor"${fit}>${esc(name)}</text>
-<text x="85" y="66" text-anchor="middle" font-family="DM Mono, monospace" font-size="9" letter-spacing="2" fill="currentColor">${plain(x.city)}</text>
-<path d="M40 76 H130" stroke="currentColor" stroke-width="1"/>
-<text x="85" y="94" text-anchor="middle" font-family="DM Mono, monospace" font-size="9" letter-spacing="2" fill="currentColor">${esc(x.date)} · ${pearls(x.pearls)}</text></svg>`;
+${big(50, name, 16)}${mono(67, plain(x.city))}<path d="M40 76 H130" stroke="currentColor" stroke-width="1"/>${mono(94, `${esc(x.date)} · ${pearls(x.pearls)}`)}</svg>`;
       }
-      // round stamp: text sits in the band between the two rings.
-      // top text grows outward from r=44, bottom text grows inward from r=53.
-      const arcFit = (text, max, fs, ls) => (String(text).length * (fs * 0.6 + ls) > max ? ` textLength="${max}" lengthAdjust="spacingAndGlyphs"` : '');
+      if (shape === 'octagon') {
+        const oct = (r) => Array.from({ length: 8 }, (_, i) => { const a = Math.PI / 8 + i * Math.PI / 4; return `${(85 + r * Math.cos(a)).toFixed(1)},${(65 + r * Math.sin(a) * 0.92).toFixed(1)}`; }).join(' ');
+        return `${open}<g filter="url(#rough)"><polygon points="${oct(62)}" fill="none" stroke="currentColor" stroke-width="3"/>
+<polygon points="${oct(53)}" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="3 3"/></g>
+${big(57, name, 15)}<text x="85" y="74" text-anchor="middle" font-family="DM Mono, monospace" font-size="8.5" font-weight="500" letter-spacing="1.6" fill="currentColor"${fitAttr(plain(x.city), 92, 8.5, 1.6)}>${plain(x.city)}</text>${mono(93, `${pearls(x.pearls)}`, 9, 3)}</svg>`;
+      }
+      if (shape === 'oval') {
+        return `${open}<g filter="url(#rough)"><ellipse cx="85" cy="65" rx="80" ry="54" fill="none" stroke="currentColor" stroke-width="3"/>
+<ellipse cx="85" cy="65" rx="72" ry="46" fill="none" stroke="currentColor" stroke-width="1.2"/>
+<rect x="8" y="53" width="154" height="24" rx="3" fill="currentColor"/></g>
+${mono(40, '★ ' + plain(x.city) + ' ★', 8.5)}${big(70.5, name.toUpperCase(), 13, '#FFFDF8')}${mono(93, `${esc(x.date)} · ${pearls(x.pearls)}`, 8.5)}</svg>`;
+      }
+      if (shape === 'postage') {
+        return `${open}<g filter="url(#rough)"><rect x="22" y="8" width="126" height="114" rx="4" fill="none" stroke="currentColor" stroke-width="5" stroke-dasharray="0.1 9" stroke-linecap="round"/>
+<rect x="30" y="16" width="110" height="98" rx="3" fill="none" stroke="currentColor" stroke-width="2"/></g>
+${mono(30, 'VEDH AIR POST', 7.5, 2)}${cup(73, 44, 0.8)}${big(82, name, 13)}${mono(96, plain(x.city), 8)}<text x="132" y="108" text-anchor="end" font-family="ER Univers, Archivo, sans-serif" font-weight="700" font-size="11" fill="currentColor">${esc(x.date)}</text></svg>`;
+      }
+      // round (default): text sits in the band between the two rings
       const top = plain(name), bot = `${plain(x.city)} · ${esc(x.date)}`;
-      return `<svg viewBox="0 0 170 130" aria-hidden="true" focusable="false" style="color:${INK[k % 4]}">
-<defs><path id="${id}T" d="M41 65 a44 44 0 0 1 88 0"/><path id="${id}B" d="M32 65 a53 53 0 0 0 106 0"/></defs>
+      return `${open}<defs><path id="${id}T" d="M41 65 a44 44 0 0 1 88 0"/><path id="${id}B" d="M32 65 a53 53 0 0 0 106 0"/></defs>
 <g filter="url(#rough)"><circle cx="85" cy="65" r="60" fill="none" stroke="currentColor" stroke-width="3"/>
-<circle cx="85" cy="65" r="36" fill="none" stroke="currentColor" stroke-width="1.5"/>
-<path d="M73 50 h24 l-3 24 h-18 z M95 53 h5 a5 5 0 0 1 0 10 h-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
-<path d="M79 44 q2 -5 0 -9 M86 44 q2 -5 0 -9" stroke="currentColor" stroke-width="1.6" fill="none"/></g>
-<text font-family="DM Mono, monospace" font-size="9.5" font-weight="500" letter-spacing="1.5" fill="currentColor"><textPath href="#${id}T" startOffset="50%" text-anchor="middle"${arcFit(top, 118, 9.5, 1.5)}>${top}</textPath></text>
-<text font-family="DM Mono, monospace" font-size="8" font-weight="500" letter-spacing="1.2" fill="currentColor"><textPath href="#${id}B" startOffset="50%" text-anchor="middle"${arcFit(String(x.city) + ' · ' + x.date, 132, 8, 1.2)}>${bot}</textPath></text>
+<circle cx="85" cy="65" r="36" fill="none" stroke="currentColor" stroke-width="1.5"/>${cup(73, 44, 1)}</g>
+<text font-family="DM Mono, monospace" font-size="9.5" font-weight="500" letter-spacing="1.5" fill="currentColor"><textPath href="#${id}T" startOffset="50%" text-anchor="middle"${fitAttr(name, 118, 9.5, 1.5)}>${top}</textPath></text>
+<text font-family="DM Mono, monospace" font-size="8" font-weight="500" letter-spacing="1.2" fill="currentColor"><textPath href="#${id}B" startOffset="50%" text-anchor="middle"${fitAttr(String(x.city) + ' · ' + x.date, 132, 8, 1.2)}>${bot}</textPath></text>
 <text x="85" y="88" text-anchor="middle" font-family="DM Mono, monospace" font-size="8" letter-spacing="1.5" fill="currentColor">${pearls(x.pearls)}</text></svg>`;
     }
 
@@ -249,7 +268,7 @@ ${d.pearls ? '<g fill="#3B2A20"><circle cx="11" cy="41.5" r="2.4"/><circle cx="1
 <div class="visa-main"><div class="visa-photo ghost-photo" aria-hidden="true"><svg viewBox="0 0 40 40" width="40" height="40"><path d="M10 15 h16 l-2 16 h-12 z M25 17 h3 a3.5 3.5 0 0 1 0 7 h-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 11 q1.5 -3 0 -6 M19 11 q1.5 -3 0 -6" stroke="currentColor" stroke-width="1.4" fill="none"/></svg></div>
 <div style="min-width:0;flex:1"><p class="bz visa-name ghost-title">pick a stamp</p><div class="visa-city">click on a stamp to see what it says <span class="arr-r">→</span><span class="arr-d">↓</span></div>
 <div class="ghost-bars" aria-hidden="true"><span></span><span></span></div></div></div>
-<div class="visa-grid"><div>my order<br><b>· · ·</b></div><div>come for<br><b>· · ·</b></div></div>
+<div class="visa-grid"><div><small>my order</small><b>· · ·</b></div><div><small>come for</small><b>· · ·</b></div></div>
 </div>`;
         return;
       }
@@ -261,7 +280,7 @@ ${d.pearls ? '<g fill="#3B2A20"><circle cx="11" cy="41.5" r="2.4"/><circle cx="1
 <div class="visa-main"><div class="visa-photo" style="background:${TINT[sel % 4]}">${imgOrPh(photo, x.name, '[café photo]')}</div>
 <div style="min-width:0"><h3 class="bz visa-name" style="margin:0">${fmt(x.name)}</h3><div class="visa-city">${fmt(x.city)}</div>
 <div class="visa-pearls" aria-label="${x.pearls > 5 ? 'off the charts: more than 5 out of 5 pearls' : x.pearls ? x.pearls + ' out of 5 pearls' : 'not rated yet'}">${x.pearls ? pearls(x.pearls) : fmt('[rating]')}</div></div></div>
-<div class="visa-grid"><div>my order<br><b>${fmt(x.order)}</b></div><div>come for<br><b>${fmt(x.vibe)}</b></div></div>
+<div class="visa-grid"><div><small>my order</small><b>${fmt(x.order)}</b></div><div><small>come for</small><b>${fmt(x.vibe)}</b></div></div>
 <p class="visa-note">“${fmt(x.note)}”</p></article>`;
     }
 
@@ -269,7 +288,7 @@ ${d.pearls ? '<g fill="#3B2A20"><circle cx="11" cy="41.5" r="2.4"/><circle cx="1
       const c = P.cities[page];
       $('#ppPageNo').textContent = `PAGE ${page + 1} / ${P.cities.length}`;
       $('#ppCity').innerHTML = fmt(c.city);
-      $('#ppCityCount').textContent = `${c.cafes.length} stamps`;
+      $('#ppCityCount').textContent = `${c.cafes.length} stamp${c.cafes.length === 1 ? '' : 's'}`;
       $('#stamps').innerHTML = c.cafes.map((x, xi) => {
         const k = all.findIndex((y) => y.ci === page && y.xi === xi);
         return `<button type="button" class="stamp" data-k="${k}" style="--rot:${ROT[xi % 4]}deg" aria-pressed="${sel === k}" aria-label="Open visa for ${esc(all[k].name)}, ${esc(c.city)}">${stampSVG(all[k], k)}</button>`;
