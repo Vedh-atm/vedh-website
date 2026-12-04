@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>vedh atmakuri · applied math & physical ai</title>
+<meta name="description" content="vedh atmakuri: applied math at uc berkeley, building toward product design and physical ai.">
+<meta name="theme-color" content="#F7F4EC">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 48'%3E%3Cpath d='M4 12 H32 L28.4 46 H7.6 Z' fill='%239CC3D9' stroke='%2323241F' stroke-width='2'/%3E%3Crect x='2.5' y='9' width='31' height='5' rx='2' fill='%23FFFDF8' stroke='%2323241F' stroke-width='1.5'/%3E%3Cpath d='M23 1 l-4 12' stroke='%2323241F' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&family=Instrument+Serif:ital@0;1&family=Archivo:wght@700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+<script defer src="js/content.js"></script>
+<script defer src="js/utils.js"></script>
+<script defer src="js/main.js"></script>
+<script defer src="js/blindbox.js"></script>
+<script defer src="js/booth.js"></script>
+<script defer src="js/receipt.js"></script>
+</head>
+<body>
+<a class="skip" href="#menu">skip to content</a>
+
+<!-- the "inked" roughen filter used by the display font + stamps -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="1.8"/></filter>
+</svg>
+
+<div class="paper">
+
+<!-- ============ top bar ============ -->
+<header class="topbar">
+  <a href="#top" class="brand"><span class="brand-dot" aria-hidden="true"></span><span data-c="person.name"></span></a>
+  <nav class="toplinks" aria-label="contact">
+    <a data-href="person.linkedin" target="_blank" rel="noopener">linkedin</a>
+    <a data-mailto="person.email">email</a>
+    <a data-href="person.resume" target="_blank" rel="noopener">resume</a>
+  </nav>
+</header>
+
+<main id="main">
+
+<!-- ============ hero ============ -->
+<section id="top" class="hero">
+  <div class="hero-left">
+    <p class="mono hello" data-c="hero.hello"></p>
+    <h1 class="hero-h1">applied math,<span class="sr-only"> &amp; physical ai.</span></h1>
+    <p class="mono muted hero-tags" data-c="hero.tags"></p>
+    <p class="hero-intro" data-c="hero.intro"></p>
+    <div class="btn-row">
+      <a href="#menu" class="btn btn-ink">see my work</a>
+      <a data-href="person.resume" target="_blank" rel="noopener" class="btn btn-line">resume (pdf)</a>
+    </div>
+  </div>
+
+  <div class="hero-plane">
+    <div class="bob">
+      <svg class="plane" role="img" aria-labelledby="planeTitle" viewBox="0 0 420 230">
+        <title id="planeTitle">Illustrated little plane, VEDH AIR, its four round windows link to my camera roll</title>
+        <defs>
+          <linearGradient id="pw1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFD7E3"/><stop offset="1" stop-color="#F6E6C2"/></linearGradient>
+          <linearGradient id="pw2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EAF2F6"/><stop offset="1" stop-color="#A9C8DA"/></linearGradient>
+          <linearGradient id="pw3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F8E6C4"/><stop offset="1" stop-color="#9CC3D9"/></linearGradient>
+          <linearGradient id="pw4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E5DFF0"/><stop offset="1" stop-color="#B9A3D6"/></linearGradient>
+        </defs>
+        <path d="M0 170 Q30 150 60 156 T112 132" stroke="#9CC3D9" stroke-width="3.5" fill="none" stroke-dasharray="2 11" stroke-linecap="round"/>
+        <g fill="#FFFDF8" stroke="#23241F" stroke-width="1.6"><path d="M20 70 q2 -14 16 -12 q6 -10 18 -4 q12 -2 12 10 q0 8 -10 8 h-30 q-8 0 -6 -2z"/><path d="M330 196 q2 -10 12 -9 q5 -8 14 -3 q9 -1 9 8 q0 6 -8 6 h-22 q-6 0 -5 -2z"/></g>
+        <path d="M196 100 L232 100 L214 66 Q210 60 204 64 Z" fill="#C5DCE8" stroke="#23241F" stroke-width="2"/>
+        <path d="M92 108 L74 40 Q72 30 82 32 L126 102 Z" fill="#9CC3D9" stroke="#23241F" stroke-width="2.5"/>
+        <path d="M84 124 L44 130 Q36 132 42 138 L102 136 Z" fill="#7FAAC4" stroke="#23241F" stroke-width="2"/>
+        <path d="M92 98 H320 C362 98 402 110 402 124 C402 138 362 150 320 150 H104 C88 150 76 142 76 128 V114 C76 104 82 98 92 98Z" fill="#EEF0E4" stroke="#23241F" stroke-width="2.5"/>
+        <path d="M96 104 H318 C350 104 378 110 392 118" stroke="#fff" stroke-width="3" fill="none" opacity=".8" stroke-linecap="round"/>
+        <path d="M80 136 H330 C360 136 384 134 398 130" stroke="#9CC3D9" stroke-width="6" fill="none"/>
+        <path d="M356 108 C372 108 388 114 394 120 H360 Q352 120 352 114Z" fill="#2B2D27" stroke="#23241F" stroke-width="1.5"/>
+        <g class="plane-windows" stroke="#23241F" stroke-width="2">
+          <a href="#roll" data-cat="concerts" aria-label="window 1: concert photos"><circle cx="146" cy="118" r="12" fill="url(#pw1)"/></a>
+          <a href="#roll" data-cat="travel" aria-label="window 2: travel photos"><circle cx="184" cy="118" r="12" fill="url(#pw2)"/></a>
+          <a href="#roll" data-cat="friends" aria-label="window 3: friends photos"><circle cx="222" cy="118" r="12" fill="url(#pw3)"/></a>
+          <a href="#roll" data-cat="summer" aria-label="window 4: summer photos"><circle cx="260" cy="118" r="12" fill="url(#pw4)"/></a>
+        </g>
+        <g stroke="#fff" stroke-width="2" fill="none" opacity=".75" stroke-linecap="round" pointer-events="none"><path d="M139 112 a8 8 0 0 1 6 -3"/><path d="M177 112 a8 8 0 0 1 6 -3"/><path d="M215 112 a8 8 0 0 1 6 -3"/><path d="M253 112 a8 8 0 0 1 6 -3"/></g>
+        <circle cx="151" cy="113" r="4" fill="#FBE7A6" pointer-events="none"/>
+        <rect x="296" y="104" width="20" height="38" rx="9" fill="none" stroke="#23241F" stroke-width="1.6"/>
+        <path d="M168 138 L252 138 L212 200 Q206 208 196 204 Z" fill="#C5DCE8" stroke="#23241F" stroke-width="2.5"/>
+        <rect x="196" y="164" width="50" height="20" rx="10" fill="#FFFDF8" stroke="#23241F" stroke-width="2"/>
+        <ellipse cx="244" cy="174" rx="4" ry="8" fill="#2B2D27"/>
+        <path d="M202 168 h28" stroke="#9CC3D9" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <a href="#roll" class="bz plane-cap" data-c="hero.planeCaption"></a>
+  </div>
+
+  <div class="hero-right">
+    <p class="hero-ai" aria-hidden="true">&amp; physical<br>ai.</p>
+    <p class="mono muted hero-tags" data-c="hero.boarding"></p>
+    <div class="hero-badge">
+      <p class="pill-open"><span class="dot" aria-hidden="true"></span><span data-c="hero.openTo"></span></p>
+      <figure class="polaroid hero-pola">
+        <div class="pola-img hero-img" id="heroPhoto"></div>
+        <figcaption class="bz hero-cap" data-c="hero.photoCaption"></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ boarding pass nav ============ -->
+<div class="pass-wrap">
+  <nav class="pass" aria-label="sections">
+    <div class="pass-stub"><span class="pass-k">BOARDING PASS</span><span>VEDH AIR · VA 172</span></div>
+    <div class="pass-stops" id="passStops">
+      <a href="#menu"><span class="n">01</span> work</a>
+      <a href="#about"><span class="n">02</span> about</a>
+      <a href="#wrapped"><span class="n">03</span> <span data-year>2027</span></a>
+      <a href="#passport"><span class="n">04</span> cafés</a>
+      <a href="#shelf"><span class="n">05</span> shelf</a>
+      <a href="#roll"><span class="n">06</span> photos</a>
+      <a href="#booth"><span class="n">07</span> booth</a>
+      <a href="#order"><span class="n">→</span> say hi</a>
+    </div>
+    <div class="pass-seat"><span class="muted">SEAT</span><span class="seat">01A</span></div>
+  </nav>
+</div>
+
+<!-- ============ drink ticker ============ -->
+<div class="ticker" role="region" aria-label="today's drinks">
+  <div class="marquee" id="marquee"></div>
+</div>
+
+<!-- ============ stop 01 · the menu ============ -->
+<section id="menu" class="wrap-wide sec">
+  <div class="menu-board">
+    <div class="menu-head">
+      <div><p class="stop stop-light">stop 01 · work</p><h2 class="bz menu-title">the menu</h2></div>
+      <p class="serif-i menu-sub">what i've been making</p>
+    </div>
+    <ul class="menu-list" id="menuList"></ul>
+    <p class="mono menu-foot"><span id="brewWrap">now brewing: <span id="nowBrewing"></span> · </span>want the full details? <a data-href="person.resume" target="_blank" rel="noopener">grab my resume</a></p>
+  </div>
+</section>
+
+<!-- ============ stop 02 · about ============ -->
+<section id="about" class="wrap-wide sec-tight">
+  <p class="stop">stop 02 · about</p>
+  <div class="about-grid">
+    <div class="card about-card">
+      <figure class="polaroid about-pola">
+        <div class="pola-img" id="aboutPhoto"></div>
+        <figcaption class="bz pola-cap" data-c="about.caption"></figcaption>
+      </figure>
+      <div class="about-copy">
+        <h2 class="about-h"><span class="bz">hi, i'm</span> <i class="serif-i accent">vedh</i></h2>
+        <p class="about-bio" data-c="about.bio"></p>
+        <ul class="chips" id="chips" aria-label="interests"></ul>
+      </div>
+    </div>
+    <div class="about-side">
+      <div class="edu-card">
+        <p class="mono label">EDUCATION</p>
+        <div id="eduList"></div>
+        <p class="mono label">HONORS</p>
+        <div class="honors" data-c="about.honors"></div>
+      </div>
+      <a id="resume" class="resume-btn" data-href="person.resume" download>download my resume <span class="bz">↓ pdf</span></a>
+      <p class="mono tiny muted resume-note" id="resumeNote" hidden></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ stop 03 · wrapped (year set in content.js) ============ -->
+<section id="wrapped" class="wrap-wide sec-tight">
+  <p class="stop">stop 03 · my year in drinks</p>
+  <h2 class="h-big"><span class="bz accent" id="wrappedYear">2027,</span> <i class="serif-i">wrapped</i></h2>
+  <div class="wrapped-grid">
+    <div class="stats" id="stats"></div>
+    <div class="card cups-card">
+      <div class="cups" id="cups" role="img" aria-label="little cups, one for every drink this year"></div>
+      <p class="mono small muted cups-note" id="cupsNote">every cup is one drink · 172 total. hover one to see what and where. colors split by matcha, boba and the rest once you share your log.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ stop 04 · café passport ============ -->
+<section id="passport" class="passport-sec">
+  <div class="wrap-wide pp-inner">
+    <div class="pp-head">
+      <div><p class="stop">stop 04 · cafés</p><h2 class="h-big"><span class="bz">café</span> <i class="serif-i accent">passport</i></h2></div>
+      <div class="pp-pills mono">
+        <span class="pill"><b id="ppCount">0</b> cafés stamped</span>
+        <span class="pill"><b id="ppCities">0</b> cities</span>
+        <span class="pill">rated in boba pearls ●</span>
+      </div>
+    </div>
+
+    <div class="booklet">
+      <div class="pp-left">
+        <div class="pp-meta mono"><span>VEDH AIR · CAFÉ HOPPING PASSPORT</span><span>NO. 172</span></div>
+        <div class="pp-id">
+          <div class="pp-idphoto" id="ppIdPhoto"></div>
+          <div class="pp-idtext mono">
+            <span class="muted">name</span> <span data-c="person.name"></span><br>
+            <span class="muted">home base</span> berkeley, ca<br>
+            <span class="muted">usual</span> <span data-c="passport.usual"></span><br>
+            <span class="muted">status</span> always curious
+          </div>
+        </div>
+        <div id="visa" aria-live="polite"></div>
+        <div class="pp-log">
+          <div class="pp-log-head mono"><span id="ppLogTitle">ENTRY LOG</span><span>date · café · pearls</span></div>
+          <ol class="pp-log-list" id="ppLog"></ol>
+        </div>
+        <div class="pp-mrz mono" aria-hidden="true">
+          <div>VA&lt;VEDH&lt;AIR&lt;&lt;ATMAKURI&lt;&lt;VEDH&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</div>
+          <div>172&lt;&lt;CAFE&lt;HOPPING&lt;&lt;BERKELEY&lt;CA&lt;&lt;ALWAYS&lt;CURIOUS&lt;&lt;&lt;&lt;&lt;&lt;</div>
+        </div>
+      </div>
+
+      <div class="pp-right">
+        <div class="pp-pagehead">
+          <div><span class="mono tiny muted ls" id="ppPageNo">PAGE 1 / 1</span><div class="bz pp-city" id="ppCity"></div></div>
+          <span class="mono small muted" id="ppCityCount"></span>
+        </div>
+        <div class="pp-hint"><span class="dot" aria-hidden="true"></span><span class="bz">click on a stamp to see what it says ↓</span></div>
+        <div class="stamps" id="stamps"></div>
+        <div class="pp-controls">
+          <button type="button" class="btn-sm" id="ppPrev" aria-label="Previous page">← prev page</button>
+          <div class="pp-tabs" id="ppTabs" role="group" aria-label="cities"></div>
+          <button type="button" class="btn-sm btn-sm-ink" id="ppNext" aria-label="Next page">next page →</button>
+        </div>
+      </div>
+    </div>
+    <p class="mono tiny pp-foot">one page per city · tap a stamp to open its visa · new stamps get added as i hop</p>
+  </div>
+</section>
+
+<!-- ============ stop 05 · the shelf + blind box ============ -->
+<section id="shelf" class="wrap sec">
+  <p class="stop">stop 05 · collectibles</p>
+  <h2 class="h-mid serif">the <i class="accent">shelf</i></h2>
+  <p class="mono small muted lede">little things i collect. hover to pick one up. then try your luck with the blind box: every pull is something new about me.</p>
+
+  <div class="shelf-grid">
+    <div class="card shelf-card">
+      <ul class="shelf-row" id="shelfRow" aria-label="collectibles on the shelf"></ul>
+      <div class="plank" aria-hidden="true"></div>
+      <p class="bz shelf-cap">hover or tap one to pick it up</p>
+    </div>
+
+    <div class="box-col">
+      <div id="boxStage" aria-live="polite"></div>
+      <button type="button" class="box-btn" id="boxBtn"><span class="q" aria-hidden="true">?</span><span id="boxLabel">open a blind box</span></button>
+    </div>
+  </div>
+
+  <div class="card sheet">
+    <div class="sheet-head">
+      <div><p class="mono tiny ls muted">COLLECTION SHEET</p><p class="bz sheet-count" id="sheetCount">0 / 12 collected</p></div>
+      <div class="kinds mono" id="kinds"></div>
+    </div>
+    <div class="progress" role="progressbar" aria-label="cards collected" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0" id="progress"><div class="progress-bar" id="progressBar"></div></div>
+    <div class="slots" id="slots"></div>
+    <div class="sheet-foot">
+      <p class="mono tiny muted">pulls are random, but you never get the same card twice. tap a collected card to see it again. secret cards are rarer.</p>
+      <button type="button" class="btn-sm" id="boxReset" hidden>shuffle &amp; start over</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ stop 06 · camera roll ============ -->
+<section id="roll" class="wrap sec-tight">
+  <p class="stop">stop 06 · photos</p>
+  <h2 class="h-mid serif">camera <i class="accent">roll</i></h2>
+  <div class="roll-grid">
+    <div class="son">
+      <figure class="polaroid son-pola">
+        <div class="pola-img square" id="cameraPhoto"></div>
+        <figcaption class="bz son-cap">meet my son.</figcaption>
+      </figure>
+      <p class="serif-i son-quote">“<span data-c="camera.quote"></span>”</p>
+      <p class="mono tiny muted">every photo here was taken on him · <span data-c="camera.model"></span></p>
+    </div>
+
+    <div class="viewer-col">
+      <div class="cats" id="rollCats" role="group" aria-label="photo categories"></div>
+      <div class="cam-body" id="camBody">
+        <div class="cam-screen" id="camScreen" tabindex="0" role="region" aria-roledescription="slideshow" aria-label="camera screen, use arrow keys to flip photos">
+          <div class="cam-photo" id="camPhoto"></div>
+          <div class="cam-n mono" id="camN">▶ 01/01</div>
+          <div class="cam-status mono" id="camStatus" aria-hidden="true"></div>
+          <div class="cam-cap mono" id="camCap"></div>
+        </div>
+        <div class="cam-ctrl">
+          <button type="button" class="round-btn" id="camPrev" aria-label="Previous photo">▲</button>
+          <button type="button" class="cam-dot" id="camPlay" aria-label="Pause slideshow" aria-pressed="false"></button>
+          <button type="button" class="round-btn" id="camNext" aria-label="Next photo">▼</button>
+        </div>
+      </div>
+      <div class="thumbs" id="thumbs" role="group" aria-label="thumbnails"></div>
+      <p class="mono tiny muted">flips to the next photo every few seconds · tap a category or a thumbnail · arrow keys work too</p>
+      <p class="sr-only" aria-live="polite" id="camLive"></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ stop 07 · photobooth ============ -->
+<section id="booth" class="wrap sec-tight">
+  <div class="booth">
+    <div class="booth-copy">
+      <p class="stop">stop 07 · photobooth · 04 shots, 1 strip</p>
+      <h2 class="h-booth serif">the little <i class="accent">photobooth</i></h2>
+      <p class="booth-lede">step in, pick a frame, and take a classic four-photo strip. a countdown, a flash, then a strip you can download.</p>
+      <div class="btn-row">
+        <button type="button" class="btn btn-ink" id="boothCam">use my camera</button>
+        <label class="btn btn-line file-btn" for="boothFile">upload photos</label>
+        <input type="file" id="boothFile" accept="image/*" multiple class="sr-only">
+      </div>
+      <p class="mono tiny booth-note" id="boothNote">photos stay in your browser, nothing is uploaded. the strip is stamped with the date and time it was taken.</p>
+      <fieldset class="frames">
+        <legend class="mono tiny">frame:</legend>
+        <div id="frameOpts" class="frame-opts"></div>
+      </fieldset>
+    </div>
+
+    <div class="booth-stage" id="boothStage">
+      <!-- sample strip (idle) -->
+      <div class="strip-sample" id="stripSample" aria-hidden="true">
+        <div></div><div></div><div></div><div></div>
+        <p class="bz strip-stamp" id="sampleStamp"></p>
+      </div>
+      <!-- live camera -->
+      <div class="live" id="live" hidden>
+        <div class="live-frame">
+          <video id="video" playsinline muted autoplay></video>
+          <div class="countdown" id="countdown" aria-live="assertive"></div>
+          <div class="flash" id="flash"></div>
+          <div class="shot-count mono" id="shotCount"></div>
+        </div>
+        <div class="btn-row center">
+          <button type="button" class="btn btn-ink" id="boothStart">start · 4 shots</button>
+          <button type="button" class="btn btn-line" id="boothCancel">cancel</button>
+        </div>
+      </div>
+      <!-- result -->
+      <div class="result" id="result" hidden>
+        <img id="stripImg" alt="your four-photo strip from vedh's café booth">
+        <div class="btn-row center">
+          <button type="button" class="btn btn-ink" id="boothDownload">download png</button>
+          <button type="button" class="btn btn-line" id="boothRetake">retake</button>
+        </div>
+      </div>
+      <p class="mono tiny booth-msg" id="boothMsg" role="status"></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ final stop · contact + receipt ============ -->
+<section id="order" class="order-sec">
+  <div class="wrap-wide order-inner">
+    <div class="order-copy">
+      <p class="stop stop-light">final stop · contact</p>
+      <h2 class="order-h"><span class="bz">let's grab</span><br><i class="serif-i">a matcha</i></h2>
+      <p class="order-lede">and talk about something interesting. your receipt has everything you need.</p>
+      <div class="btn-row">
+        <button type="button" class="btn btn-sky" id="copyEmail">copy my email</button>
+        <button type="button" class="btn btn-ghost" id="dlReceipt">download receipt</button>
+        <button type="button" class="btn btn-ghost" id="printReceipt">print</button>
+      </div>
+      <p class="mono small copy-msg" id="copyMsg" role="status"></p>
+    </div>
+
+    <div class="receipt-wrap">
+      <div class="receipt" id="receipt">
+        <div class="zigb" aria-hidden="true"></div>
+        <div class="receipt-body mono">
+          <div class="bz r-title" data-c="receipt.title"></div>
+          <div class="r-sub" data-c="receipt.subtitle"></div>
+          <div class="r-rule"></div>
+          <div class="r-row"><span>YOUR ORDER:</span><span id="rCount"></span></div>
+          <div id="rItems"></div>
+          <div class="r-rule"></div>
+          <div class="r-row r-bold"><span>DRINKS IN <span data-year>2027</span></span><span id="rDrinks"></span></div>
+          <div class="r-rule"></div>
+          <div>BARISTA'S NOTE:<br>"<span data-c="receipt.baristaNote"></span>"</div>
+          <div class="r-rule"></div>
+          <div class="r-contact" id="rContact"></div>
+          <div class="r-thanks" data-c="receipt.thanks"></div>
+        </div>
+        <div class="zig" aria-hidden="true"></div>
+      </div>
+    </div>
+  </div>
+  <footer class="foot mono">vedh atmakuri · uc berkeley · last updated <span data-c="person.lastUpdated"></span></footer>
+</section>
+
+</main>
+</div>
+</body>
+</html>

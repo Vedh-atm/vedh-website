@@ -1,0 +1,5 @@
+# local only, not part of the site
+.DS_Store
+.claude/
+idea-9-design-reference.html
+style-guide-reference.html
