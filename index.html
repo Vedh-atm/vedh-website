@@ -339,6 +339,16 @@
           <button type="button" class="btn btn-line" id="boothCancel">cancel</button>
         </div>
       </div>
+      <!-- upload picker: one slot per photo -->
+      <div class="picker" id="picker" hidden>
+        <p class="mono tiny picker-title"><span id="pickCount">0</span> / 4 photos · tap a slot to add or swap</p>
+        <div class="pick-strip" id="pickSlots" role="group" aria-label="the four photos on your strip"></div>
+        <input type="file" id="slotFile" accept="image/*" class="sr-only" tabindex="-1" aria-hidden="true">
+        <div class="btn-row center">
+          <button type="button" class="btn btn-ink" id="pickMake" disabled>make my strip</button>
+          <button type="button" class="btn btn-line" id="pickClear">start over</button>
+        </div>
+      </div>
       <!-- result -->
       <div class="result" id="result" hidden>
         <img id="stripImg" alt="your four-photo strip from vedh's café booth">

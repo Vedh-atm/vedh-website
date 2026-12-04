@@ -11,7 +11,8 @@
     sample: $('#stripSample'), live: $('#live'), result: $('#result'), video: $('#video'),
     countdown: $('#countdown'), flash: $('#flash'), shotCount: $('#shotCount'), msg: $('#boothMsg'),
     camBtn: $('#boothCam'), start: $('#boothStart'), cancel: $('#boothCancel'),
-    file: $('#boothFile'), img: $('#stripImg'), dl: $('#boothDownload'), retake: $('#boothRetake')
+    file: $('#boothFile'), img: $('#stripImg'), dl: $('#boothDownload'), retake: $('#boothRetake'),
+    picker: $('#picker'), slotsEl: $('#pickSlots'), slotFile: $('#slotFile'), make: $('#pickMake'), clear: $('#pickClear'), count: $('#pickCount')
   };
 
   let frame = B.frames[0];
@@ -21,6 +22,9 @@
   let takenNote = '';
   let source = null;       // 'camera' | 'upload'
   let stripBlob = null, stripURL = null;
+  // upload picker: four slots, each { canvas, url, date, exif } or null
+  let slots = [null, null, null, null];
+  let slotTarget = -1;
 
   const say = (t) => { els.msg.textContent = t || ''; };
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -48,6 +52,7 @@
     els.sample.hidden = which !== 'sample';
     els.live.hidden = which !== 'live';
     els.result.hidden = which !== 'result';
+    els.picker.hidden = which !== 'picker';
   }
 
   function stopCamera() {
@@ -190,35 +195,99 @@
     return null;
   }
 
+  const isImage = (f) => f.type.startsWith('image/') || /\.(jpe?g|png|gif|webp|heic|avif)$/i.test(f.name);
+
+  async function readPhoto(file) {
+    const im = await loadImage(file);
+    const d = await exifDate(file);
+    return { canvas: coverToCanvas(im), url: URL.createObjectURL(file), date: d || (file.lastModified ? new Date(file.lastModified) : null), exif: !!d };
+  }
+  function freeSlot(i) { if (slots[i]) URL.revokeObjectURL(slots[i].url); slots[i] = null; }
+
+  function renderSlots() {
+    const filled = slots.filter(Boolean).length;
+    els.count.textContent = filled;
+    els.make.disabled = filled < SHOTS;
+    els.slotsEl.innerHTML = slots.map((s, i) => s
+      ? `<button type="button" class="pick-slot filled" data-i="${i}" aria-label="photo ${i + 1}, tap to swap"><img src="${s.url}" alt=""><span class="n">${i + 1}</span></button>`
+      : `<button type="button" class="pick-slot" data-i="${i}" aria-label="add photo ${i + 1}">+ photo ${i + 1}</button>`
+    ).join('');
+    // remove buttons sit on top of filled slots
+    slots.forEach((s, i) => {
+      if (!s) return;
+      const x = document.createElement('button');
+      x.type = 'button'; x.className = 'pick-x'; x.dataset.x = i; x.textContent = '✕';
+      x.setAttribute('aria-label', `remove photo ${i + 1}`);
+      els.slotsEl.children[i].appendChild(x);
+    });
+  }
+
+  function openPicker() {
+    cancel(); show('picker'); renderSlots();
+  }
+
+  // "upload photos": fills the empty slots in order (pick 1 or several at once)
   async function onUpload(e) {
-    const files = Array.from(e.target.files || []).filter((f) => f.type.startsWith('image/') || /\.(jpe?g|png|gif|webp|heic|avif)$/i.test(f.name));
+    const files = Array.from(e.target.files || []).filter(isImage);
     e.target.value = '';
     if (!files.length) return;
-    cancel();
-    const use = files.slice(0, SHOTS);
-    say('developing your photos…');
-    const imgs = [], dates = [];
-    let fromExif = false;
-    for (const f of use) {
-      try {
-        imgs.push(await loadImage(f));
-        const d = await exifDate(f);
-        if (d) { dates.push(d); fromExif = true; } else if (f.lastModified) dates.push(new Date(f.lastModified));
-      } catch (err) { /* skip unreadable */ }
+    if (els.picker.hidden) openPicker();
+    const empty = slots.map((s, i) => (s ? -1 : i)).filter((i) => i >= 0);
+    if (!empty.length) { say('all 4 spots are full. tap a photo to swap it, or ✕ to remove one.'); return; }
+    say('developing…');
+    let added = 0, failed = 0;
+    for (const f of files.slice(0, empty.length)) {
+      try { slots[empty[added]] = await readPhoto(f); added++; } catch (err) { failed++; }
     }
-    if (!imgs.length) { say('couldn\'t open those files. try jpg or png photos.'); return; }
-    shots = [];
-    for (let i = 0; i < SHOTS; i++) shots.push(coverToCanvas(imgs[i % imgs.length]));
-    dates.sort((a, b) => a - b);
+    renderSlots();
+    const left = SHOTS - slots.filter(Boolean).length;
+    let msg = left ? `${left} more to go. add ${left === 1 ? 'one more photo' : left + ' more photos'}.` : 'all 4 in! press "make my strip".';
+    if (files.length > empty.length) msg = (empty.length === 1 ? 'only 1 spot was open, so i used your first photo. ' : `only ${empty.length} spots were open, so i used your first ${empty.length} photos. `) + msg;
+    if (failed) msg = `couldn't open ${failed} file${failed === 1 ? '' : 's'} (try jpg or png). ` + msg;
+    say(msg);
+    if (!left) els.make.focus();
+  }
+
+  // tapping a slot opens the picker for just that spot
+  els.slotsEl.addEventListener('click', (e) => {
+    const x = e.target.closest('.pick-x');
+    if (x) { e.stopPropagation(); freeSlot(+x.dataset.x); renderSlots(); say(`removed photo ${+x.dataset.x + 1}.`); return; }
+    const s = e.target.closest('.pick-slot');
+    if (!s) return;
+    slotTarget = +s.dataset.i;
+    els.slotFile.click();
+  });
+  els.slotFile.addEventListener('change', async (e) => {
+    const f = Array.from(e.target.files || []).find(isImage);
+    e.target.value = '';
+    if (!f || slotTarget < 0) return;
+    try {
+      const p = await readPhoto(f);
+      freeSlot(slotTarget); slots[slotTarget] = p;
+      renderSlots();
+      const left = SHOTS - slots.filter(Boolean).length;
+      say(left ? `${left} more to go.` : 'all 4 in! press "make my strip".');
+    } catch (err) { say('couldn\'t open that file. try a jpg or png.'); }
+    slotTarget = -1;
+  });
+
+  async function makeFromSlots() {
+    if (slots.some((s) => !s)) return;
+    shots = slots.map((s) => s.canvas);
+    const dates = slots.map((s) => s.date).filter(Boolean).sort((a, b) => a - b);
     takenAt = dates[0] || new Date();
-    takenNote = fromExif ? 'stamped with the date and time the photos were taken' : 'stamped with the photos\' file date';
+    takenNote = slots.some((s) => s.exif) ? 'stamped with the date and time the photos were taken' : 'stamped with the photos\' file date';
     source = 'upload';
     await buildStrip();
     show('result');
-    const extra = files.length > SHOTS ? ` (used the first ${SHOTS} of ${files.length})` : (imgs.length < SHOTS ? ` (${imgs.length} photo${imgs.length > 1 ? 's' : ''}, repeated to fill the strip)` : '');
-    say('your strip is ready! ' + takenNote + extra + '.');
+    say('your strip is ready! ' + takenNote + '. hit retake to swap any photo.');
     els.dl.focus();
   }
+  els.make.addEventListener('click', makeFromSlots);
+  els.clear.addEventListener('click', () => {
+    for (let i = 0; i < SHOTS; i++) freeSlot(i);
+    renderSlots(); say('cleared. add 4 photos.');
+  });
 
   /* ---------- build the strip on a canvas ---------- */
   function roundRect(g, x, y, w, h, r) {
@@ -264,8 +333,9 @@
   els.file.addEventListener('change', onUpload);
   els.dl.addEventListener('click', downloadStrip);
   els.retake.addEventListener('click', () => {
-    shots = []; show('sample'); say('');
-    if (source === 'camera') openCamera(); else els.file.click();
+    shots = []; say('');
+    if (source === 'camera') { show('sample'); openCamera(); }
+    else { show('picker'); renderSlots(); say('tap any photo to swap it, then make your strip again.'); }
   });
   window.addEventListener('pagehide', stopCamera);
 
