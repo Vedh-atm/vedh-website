@@ -30,11 +30,12 @@ window.CONTENT = {
     photo: 'assets/me/hero.jpg',      // small polaroid under the "open to" pill
     photoAlt: 'black and white photo of vedh smiling, sitting between two pillars at night',
     photoCaption: "that's me ✈",
-    tags: 'uc berkeley · computer vision · robotics',
+    tags: 'uc berkeley',
     intro: 'applied math at uc berkeley, building toward product design and physical ai: software that understands and moves through the real world. published computer vision researcher.',
-    boarding: "now boarding: freshman year, class of '30",
+    boarding: 'now boarding: freshman year, class of\u00a0\'30',
     openTo: 'open to: product design · physical ai',
-    planeCaption: 'peek through the windows ↓ my camera roll'
+    planeCaption: 'hover the plane · peek through the windows ↓',
+    currently: 'my first semester at berkeley: cs 61a, math 52, and figuring out college life (plus the best matcha near campus)'
   },
 
   /* ---------- drink ticker ----------
@@ -59,7 +60,7 @@ window.CONTENT = {
     nowBrewing: '',                   // one line about your current project; '' hides it
     items: [
       {
-        id: 'plant',
+        id: 'plant', year: '2025',
         title: 'plant disease detection',
         short: 'compared CNNs, DenseNet and Vision Transformers for spotting plant disease.',
         win: 'published · UC Irvine × GATI journal',
@@ -67,7 +68,7 @@ window.CONTENT = {
         status: 'published', tag: '#C5DCE8'
       },
       {
-        id: 'ev',
+        id: 'ev', year: '2025',
         title: 'EV manufacturing forecast',
         short: 'forecasting models for ev production growth and adoption at Diffract Technology.',
         win: 'findings on Substack',
@@ -75,28 +76,28 @@ window.CONTENT = {
         status: 'research', tag: '#F4E2A8'
       },
       {
-        id: 'sentiment',
+        id: 'sentiment', year: '2023–24',
         title: 'headline sentiment model',
         short: 'a python ml model that reads the mood of news headlines.',
         win: 'Oxford AI internship',
         status: 'ml model', tag: '#DCEAF2'
       },
       {
-        id: 'fin-lit',
+        id: 'fin-lit', year: '2025',
         title: 'teen financial-literacy app',
         short: 'prototyped and pitched a money app for teens, idea to market plan.',
         win: 'Stanford Pre-Collegiate',
         status: 'product', tag: '#E5DFF0'
       },
       {
-        id: 'ikitchens',
+        id: 'ikitchens', year: '2024–now',
         title: 'iKitchens growth',
         short: '20+ social campaigns, ads and flyers for a cloud-kitchen startup.',
         win: '+30% customers',
         status: 'marketing', tag: '#9CC3D9'
       },
       {
-        id: 'leadership',
+        id: 'leadership', year: '2022–26',
         title: 'leadership sampler',
         short: 'debate captain, k-pop dance treasurer, math + english ta.',
         win: '$3K budget · 26 shows',
@@ -135,13 +136,14 @@ window.CONTENT = {
      for the record, 2025 was: 172 drinks · 172 cafés · 66 matcha / 106 boba ·
      #1 order guava green grape at heytea */
   wrapped: {
-    year: 2027,
-    drinks: 0,
-    cafes: 0,
-    matcha: 0,
-    boba: 0,
-    topOrder: '',          // e.g. 'guava green grape'
-    topOrderCafe: '',      // e.g. 'heytea'
+    year: 2025,
+    drinks: 172,
+    cafes: 0,              // not shown for 2025
+    matcha: 66,
+    boba: 106,
+    topOrder: 'guava green grape',
+    topOrderCafe: 'heytea',
+    next: { year: 2027, beat: 172 },
     log: []
   },
 
@@ -277,7 +279,7 @@ window.CONTENT = {
   receipt: {
     title: "vedh's café",
     subtitle: 'a little visit with vedh · uc berkeley',
-    order: ['applied mathematics', 'physical ai', 'product design', 'matcha latte', 'brown sugar boba', 'café hopping', 'photography', 'music', 'baking'],
+    order: ['applied mathematics', 'physical ai', 'product design', 'matcha latte', 'brown sugar boba', 'café hopping', 'digital cameras', 'k-pop dance', 'collectibles'],
     baristaNote: 'always curious, usually caffeinated.',
     thanks: 'THANKS FOR STOPPING BY!'
   }

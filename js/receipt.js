@@ -8,7 +8,7 @@
     .map((id) => C.menu.items.find((m) => m.id === id))
     .filter(Boolean).map((m) => m.title);
 
-  const drinksText = () => (+C.wrapped.drinks || 0) + ' so far';
+  const drinksText = () => (+C.wrapped.drinks || 0) + (new Date().getFullYear() > +C.wrapped.year ? '' : ' so far');
   const githubText = () => P.github ? (P.githubLabel || P.github.replace(/^https?:\/\//, '')) : '[link]';
 
   function render() {
@@ -58,6 +58,8 @@
     const push = (type, a, b, opt) => lines.push({ type, a, b, opt: opt || {} });
     push('title', R.title);
     push('center', R.subtitle, null, { size: 11 });
+    const pax = window.VA.store.get('va-pax', null);
+    if (pax && pax.seat) push('row', 'PASSENGER: YOU · VA 172', 'SEAT ' + pax.seat, { size: 12 });
     push('rule');
     push('row', 'YOUR ORDER:', `${R.order.length + added.length} items`);
     R.order.forEach((o) => push('row', '01 × ' + stripPh(o), '✓'));

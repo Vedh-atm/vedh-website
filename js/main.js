@@ -109,7 +109,7 @@ ${d.pearls ? '<g fill="#3B2A20"><circle cx="11" cy="41.5" r="2.4"/><circle cx="1
       if (m.link) link = ` <a href="${esc(m.link)}" target="_blank" rel="noopener">${esc(m.linkLabel || 'link')} ↗</a>`;
       else if (m.linkPlaceholder) link = ' ' + fmt(m.linkPlaceholder);
       return `<li class="mrow">
-  <div class="mrow-top"><h3 class="mrow-title">${fmt(m.title)}</h3><span class="leader" aria-hidden="true"></span><span class="status" style="background:${esc(m.tag)}">${esc(m.status)}</span></div>
+  <div class="mrow-top"><h3 class="mrow-title">${fmt(m.title)}</h3><span class="leader" aria-hidden="true"></span>${m.year ? `<span class="mrow-year">${esc(m.year)}</span>` : ''}<span class="status" style="background:${esc(m.tag)}">${esc(m.status)}</span></div>
   <div class="mrow-bot"><p class="mrow-short">${fmt(m.short)} <span class="win">· ${fmt(m.win)}${link}</span></p>
   <button type="button" class="add" data-id="${esc(m.id)}" aria-pressed="false" aria-label="add ${esc(m.title)} to your order"></button></div>
 </li>`;
@@ -161,7 +161,14 @@ ${d.pearls ? '<g fill="#3B2A20"><circle cx="11" cy="41.5" r="2.4"/><circle cx="1
     const notStarted = new Date() < new Date(+W.year, 0, 1);
     $$('[data-year]').forEach((el) => { el.textContent = yr; });
     $('#wrappedYear').textContent = yr + ',';
-    const stats = [
+    const past = !notStarted && new Date().getFullYear() > +W.year;
+    if (W.next) $('#trackerText').textContent = `${W.next.year} tracker starts jan 1 · can i beat ${W.next.beat}?`;
+    const stats = past ? [
+      { big: String(n), label: `drinks in ${yr}`, bg: '#C5DCE8' },
+      { big: `${+W.matcha || 0}`, label: 'matchas', bg: '#C9D6B5' },
+      { big: `${+W.boba || 0}`, label: 'bobas', bg: '#EAD9C2' },
+      { big: W.topOrder || 'tbd', label: '#1 order' + (W.topOrderCafe ? ' · ' + W.topOrderCafe : ''), bg: '#E5DFF0', small: true }
+    ] : [
       { big: String(n), label: (notStarted ? 'drinks so far · starts jan 1' : 'drinks so far'), bg: '#C5DCE8' },
       { big: String(+W.cafes || 0), label: 'cafés hopped', bg: '#DCEAF2' },
       { big: `${+W.matcha || 0}/${+W.boba || 0}`, label: 'matchas vs boba', bg: '#F4E2A8' },
@@ -170,7 +177,16 @@ ${d.pearls ? '<g fill="#3B2A20"><circle cx="11" cy="41.5" r="2.4"/><circle cx="1
     $('#stats').innerHTML = stats.map((s) =>
       `<div class="stat" style="background:${esc(s.bg)}"><div class="bz stat-big${s.small ? ' sm' : ''}">${fmt(s.big)}</div><div class="stat-label">${fmt(s.label)}</div></div>`
     ).join('');
-    const log = Array.isArray(W.log) ? W.log : [];
+    let log = Array.isArray(W.log) ? W.log : [];
+    if (!log.length && (+W.matcha || +W.boba)) {
+      // no per-drink log: spread the matcha/boba split evenly across the grid
+      const m = +W.matcha || 0, b = +W.boba || 0; let mi = 0;
+      log = Array.from({ length: n }, (_, i) => {
+        const wantM = Math.round(((i + 1) * m) / (m + b));
+        if (wantM > mi && mi < m) { mi++; return { type: 'matcha', drink: 'matcha' }; }
+        return { type: i - mi < b ? 'boba' : 'other', drink: 'boba' };
+      });
+    }
     const cups = $('#cups');
     if (!n) {
       // nothing logged yet: a row of empty, dashed cups waiting to be filled
@@ -190,8 +206,9 @@ ${d.pearls ? '<g fill="#3B2A20"><circle cx="11" cy="41.5" r="2.4"/><circle cx="1
       }
       cups.innerHTML = html;
       cups.setAttribute('aria-label', `${n} little cups, one for every drink in ${yr} so far`);
-      $('#cupsNote').textContent = `every cup is one drink · ${n} so far in ${yr}.` +
-        (log.length ? ' hover one to see what and where. green = matcha, brown = boba, yellow = the rest.' : ' updated as i go.');
+      $('#cupsNote').textContent = past
+        ? `every cup is one drink · ${n} in ${yr}. green = matcha (${+W.matcha || 0}), brown = boba (${+W.boba || 0}).`
+        : `every cup is one drink · ${n} so far in ${yr}.` + (log.length ? ' hover one to see what and where. green = matcha, brown = boba, yellow = the rest.' : ' updated as i go.');
     }
   })();
 
@@ -316,6 +333,10 @@ ${mono(30, 'VEDH AIR POST', 7.5, 2)}${cup(73, 44, 0.8)}${big(82, name, 13)}${mon
     const go = (d) => { page = (page + d + P.cities.length) % P.cities.length; renderPage(); };
     $('#ppPrev').addEventListener('click', () => go(-1));
     $('#ppNext').addEventListener('click', () => go(1));
+    // open the most recent stamp by default (dates are mm.yy)
+    const key = (d) => { const m = /^(\d{2})\.(\d{2})$/.exec(String(d)); return m ? +m[2] * 100 + +m[1] : -1; };
+    let best = -1; all.forEach((x, k) => { if (best < 0 || key(x.date) > key(all[best].date)) best = k; });
+    if (best >= 0) { sel = best; page = all[best].ci; }
     renderPage(); renderVisa();
   })();
 

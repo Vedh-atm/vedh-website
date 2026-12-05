@@ -87,6 +87,9 @@
       return `<button type="button" class="slot got${c.type === 'secret' ? ' secret' : ''}${i === cur ? ' cur' : ''}" data-i="${i}" style="background:${k.bg};--sb:${k.bg}" aria-label="Show card ${i + 1}: ${esc(plainTitle)}"><span class="k">${pad(i + 1)} · ${esc(k.label)}</span><span class="l">${esc(plainTitle)}</span></button>`;
     }).join('');
     $('#boxReset').hidden = !done;
+    $('.sheet').classList.toggle('fresh', seen.length === 0);
+    $('#sheetStart').hidden = seen.length !== 0;
+    $('#sheetDone').hidden = !done;
   }
 
   $('#boxBtn').addEventListener('click', pull);
